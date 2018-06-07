@@ -5,8 +5,8 @@
 
 ## 项目构成
 项目采用module的形式，一个项目下分多个module，导入项目比较方便。
-[]Eureka注册中心
-[]Config配置中心
-[]Oauth2认证中心
-[]Zuul网关
-[]api-admin服务
+- Eureka注册中心
+- Config配置中心
+- Oauth2认证中心
+- Zuul网关
+- api-admin服务
