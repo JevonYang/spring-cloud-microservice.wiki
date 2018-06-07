@@ -101,6 +101,11 @@ private String from;
 
 但是要注意的是，使用了配置中心功能后，如果占位符（${xxx}）没有被正确替换，整个程序是会报错了，不管你用了没用默认值，这个是不科学的。
 
+### 利用WebHook自动刷新
+在引用了配置的类上添加`@RefreshScope`注解，即可实现自动刷新，还有一点，需要在git中的webhook（例如GitHub，GitLab，Gitee）添加上http://config-ip:port/bus/refresh即可。
+
+流程大致为： git仓库更新 -> 触发webhook-> 触发config的刷新端点-> config通知应用 -> 应用刷新配置内容。
+
 ### 遇到的一个prefer-ip-address问题
 在调试过程中发现一个问题，如果在config服务端`prefer-ip-address`没有打开，客户端则会找不到config服务端。在网上找了一下关于该配置的解释，
 希望对大家有用[prefer-ip-address机制解释](http://www.itmuch.com/spring-cloud-code-read/spring-cloud-code-read-eureka-registry-ip/)
